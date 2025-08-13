@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\ExaminationController;
 use App\Http\Controllers\Admin\PaymentsController;
 use App\Http\Controllers\Admin\BackupController;
+use App\Http\Controllers\Admin\LensTypeController;
 use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
@@ -39,6 +40,9 @@ Route::prefix(LaravelLocalization::setLocale() . '/admin')->middleware(['web'])
             //inventories
             Route::resource('inventories', InventoryController::class);
 
+            Route::get('inventories/import/excel', [InventoryController::class, 'importExcel'])->name('inventories.import');
+            Route::post('inventories/import', [InventoryController::class, 'storeExcel'])->name('inventories.import.store');
+
             Route::resource('examinations', ExaminationController::class);
 
             //payments
@@ -50,6 +54,10 @@ Route::prefix(LaravelLocalization::setLocale() . '/admin')->middleware(['web'])
             Route::delete('examinations/{examination}/payments/{payment}', [PaymentsController::class, 'destroyPayment'])->name('examinations.payments.destroy');
 
             Route::resource('payments', PaymentsController::class);
+
+            //LensType resource
+            Route::resource('lens-types', LensTypeController::class);
+
 
 
 //            Route::get('backup/download', [BackupController::class, 'backupAndDownload'])->name('backup.download');

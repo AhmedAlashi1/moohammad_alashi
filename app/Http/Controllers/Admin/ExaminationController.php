@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreExaminationRequest;
 use App\Models\Examination;
 use App\Models\Inventory;
+use App\Models\LensType;
 use App\Models\User;
 use App\Services\ExaminationService;
 use Illuminate\Http\Request;
@@ -76,9 +77,9 @@ class ExaminationController extends Controller
     //indexByUser
     public function indexByUser($userId, ExaminationsDataTable $dataTable)
     {
-        // Assuming you have a User model and it has a relationship with Examination
-        $user =  User::findOrFail($userId);
-        return $dataTable->with('user', $user)->render('dashboard.admin.examinations.index_by_user', compact('user'));
+        $user = User::findOrFail($userId);
+        return $dataTable->with('user_id', $userId)
+            ->render('dashboard.admin.examinations.index_by_user', compact('user'));
     }
     //createForUser
     //
@@ -86,7 +87,8 @@ class ExaminationController extends Controller
     {
         $user = User::findOrFail($userId);
         $inventories = Inventory::where('quantity' , '>', 0)->get();
-        return view('dashboard.admin.examinations.create', compact('user', 'inventories'));
+        $lensTypes =LensType::all();
+        return view('dashboard.admin.examinations.create', compact('user', 'inventories','lensTypes'));
     }
 
     //storeForUser
@@ -108,11 +110,13 @@ class ExaminationController extends Controller
 
         $examination = $user->examinations()->findOrFail($examinationId);
         $inventories = Inventory::where('quantity' , '>', 0)->get();
-        return view('dashboard.admin.examinations.edit', compact('user', 'examination', 'inventories'));
+        $lensTypes =LensType::all();
+        return view('dashboard.admin.examinations.edit', compact('user', 'examination', 'inventories','lensTypes'));
     }
     //updateForUser
     public function updateForUser(StoreExaminationRequest $request, $userId, $examinationId)
     {
+
         $data = $request->validated();
         $data['user_id'] = $userId;
 
@@ -127,7 +131,8 @@ class ExaminationController extends Controller
                 'sph_os', 'cyl_os', 'axis_os', 'add_os', 'prism_os', 'sci_os',
                 'ipd', 'notes',
                 'lens_type', 'lens_purchase_price', 'lens_selling_price',
-                'inventory_id', 'frame_price', 'other_costs', 'consultation_cost', 'total_cost',
+                'inventory_id', 'frame_price', 'other_costs', 'consultation_cost', 'total_cost','frame_purchase_price','total_purchase_cost'
+
             ])->toArray();
 
             $glassesData['examination_id'] = $examination->id;

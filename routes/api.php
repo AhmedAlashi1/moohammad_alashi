@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "api" middleware group. Make something great!
 |
 */
+Route::get('inventories', [\App\Http\Controllers\Api\InventoryController::class, 'list'])->name('api.inventories.list');
+
 
 
 

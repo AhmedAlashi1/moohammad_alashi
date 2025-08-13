@@ -15,6 +15,11 @@
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Add Examination</h4>
+                        <div class="fw-bold">
+                         <span class="badge text-dark p-1 px-2 border" style="background-color: #d0e7ff; font-size: 1rem;">
+                             {{ $user->name }}
+                         </span>
+                        </div>
                     </div>
                     <div class="card-body">
                         <form class="form" action="{{ route('admin.users.examinations.storeForUser',$user->id) }}" method="post">
@@ -91,12 +96,6 @@
                                             <div class="form-group">
                                                 <label class="col-form-label-sm" for="inventory_id">Inventory</label>
                                                 <select name="inventory_id" id="inventory_id" class="form-control form-control-sm select2 @error('inventory_id') is-invalid @enderror">
-                                                    <option value="">Select Inventory</option>
-                                                    @foreach($inventories as $inventory)
-                                                        <option value="{{ $inventory->id }}" {{ old('inventory_id') == $inventory->id ? 'selected' : '' }}>
-                                                            {{ $inventory->description }} ({{ $inventory->code }})
-                                                        </option>
-                                                    @endforeach
                                                 </select>
                                                 @error('inventory_id')
                                                 <span class="col-form-label-sm text-danger">{{ $message }}</span>
@@ -114,19 +113,91 @@
                                             </div>
                                         </div>
                                 <!-- Pricing -->
-                                @foreach(['lens_type', 'lens_purchase_price', 'lens_selling_price', 'frame_price', 'other_costs', 'consultation_cost'] as $field)
-                                    <div class="col-md-6 col-6">
-                                        <div class="form-group">
-                                            <label class="col-form-label-sm" for="{{ $field }}">{{ ucwords(str_replace('_', ' ', $field)) }}</label>
-                                            <input type="text" name="{{ $field }}" id="{{ $field }}" class="form-control form-control-sm" value="{{ old($field) }}">
+{{--                                @foreach(['lens_type', 'lens_purchase_price', 'lens_selling_price', 'frame_price', 'other_costs', 'consultation_cost'] as $field)--}}
+{{--                                    <div class="col-md-6 col-6">--}}
+{{--                                        <div class="form-group">--}}
+{{--                                            <label class="col-form-label-sm" for="{{ $field }}">{{ ucwords(str_replace('_', ' ', $field)) }}</label>--}}
+{{--                                            <input type="text" name="{{ $field }}" id="{{ $field }}" class="form-control form-control-sm" value="{{ old($field) }}">--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                @endforeach--}}
+
+                                        {{-- نوع العدسة --}}
+                                        <div class="col-md-12 col-12">
+                                            <div class="form-group">
+                                                <label class="col-form-label-sm" for="lens_type_id">Lens type</label>
+                                                <select name="lens_type" id="lens_type_id"
+                                                        class="form-control form-control-sm @error('lens_type_id') is-invalid @enderror">
+{{--                                                    <option value="">-- Select Lens Type --</option>--}}
+                                                    @foreach($lensTypes as $lensType)
+                                                        <option value="{{ $lensType->name }}" {{ old('lens_type_id') == $lensType->name ? 'selected' : '' }}>
+                                                            {{ $lensType->name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                                @error('lens_type_id')
+                                                <span class="col-form-label-sm text-danger">{{ $message }}</span>
+                                                @enderror
+                                            </div>
                                         </div>
-                                    </div>
-                                @endforeach
+
+
+                                        {{-- سعر شراء العدسة + سعر بيع العدسة --}}
+                                        <div class="col-md-6 col-6">
+                                            <div class="form-group">
+                                                <label class="col-form-label-sm" for="lens_purchase_price">Lens cost price</label>
+                                                <input type="number" step="0.01" name="lens_purchase_price" id="lens_purchase_price" class="form-control form-control-sm" value="{{ old('lens_purchase_price') }}">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-6">
+                                            <div class="form-group">
+                                                <label class="col-form-label-sm" for="lens_selling_price">Lens selling price</label>
+                                                <input type="number" step="0.01" name="lens_selling_price" id="lens_selling_price" class="form-control form-control-sm" value="{{ old('lens_selling_price') }}">
+                                            </div>
+                                        </div>
+
+                                        {{-- سعر شراء القطار + سعر بيع القطار --}}
+                                        <div class="col-md-6 col-6">
+                                            <div class="form-group">
+                                                <label class="col-form-label-sm" for="frame_purchase_price">Frame cost price</label>
+                                                <input type="number" step="0.01" name="frame_purchase_price" id="frame_purchase_price"
+                                                       class="form-control form-control-sm" value="{{ old('frame_purchase_price') }}" readonly>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 col-6">
+                                            <div class="form-group">
+                                                <label class="col-form-label-sm" for="frame_selling_price">Frame selling price</label>
+                                                <input type="number" step="0.01" name="frame_price" id="frame_selling_price" class="form-control form-control-sm" value="{{ old('frame_selling_price') }}">
+                                            </div>
+                                        </div>
+
+                                        {{-- تكاليف أخرى + الكشفية --}}
+                                        <div class="col-md-6 col-6">
+                                            <div class="form-group">
+                                                <label class="col-form-label-sm" for="other_costs">Other costs</label>
+                                                <input type="number" step="0.01" name="other_costs" id="other_costs" class="form-control form-control-sm" value="{{ old('other_costs') }}">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-6">
+                                            <div class="form-group">
+                                                <label class="col-form-label-sm" for="consultation_cost">Scouting</label>
+                                                <input type="number" step="0.01" name="consultation_cost" id="consultation_cost" class="form-control form-control-sm" value="{{ old('consultation_cost') }}">
+                                            </div>
+                                        </div>
+
+                                        {{-- تكلفة الشراء (محسوبة JS) + التكلفة الإجمالية للبيع --}}
+                                        <div class="col-md-6 col-6">
+                                            <div class="form-group">
+                                                <label class="col-form-label-sm" for="total_purchase_cost">Total purchase cost</label>
+                                                <input type="number" step="0.01" name="total_purchase_cost" id="total_purchase_cost" class="form-control form-control-sm" value="{{ old('total_purchase_cost') }}" readonly>
+                                            </div>
+                                        </div>
 
 
 
-                                <!-- Total Cost -->
-                                <div class="col-md-6 col-12">
+                                        <!-- Total Cost -->
+                                <div class="col-md-6 col-6">
                                     <div class="form-group">
                                         <label class="col-form-label-sm" for="total_cost">Total Cost</label>
                                         <input type="text" name="total_cost" id="total_cost" class="form-control form-control-sm" readonly>
@@ -153,6 +224,30 @@
 
 @section('js')
     <script>
+        function calculateTotalPurchase() {
+            let otherCosts = parseFloat($('#other_costs').val()) || 0;
+            let framePurchase = parseFloat($('#frame_purchase_price').val()) || 0;
+            let lensPurchase = parseFloat($('#lens_purchase_price').val()) || 0;
+
+            let totalPurchase = otherCosts + framePurchase + lensPurchase;
+            $('#total_purchase_cost').val(totalPurchase.toFixed(2));
+        }
+        function calculateTotalCost() {
+            let lensSelling = parseFloat($('#lens_selling_price').val()) || 0;
+            let frameSelling = parseFloat($('#frame_selling_price').val()) || 0;
+            let consultation = parseFloat($('#consultation_cost').val()) || 0;
+
+            let totalCost = lensSelling + frameSelling + consultation;
+            $('#total_cost').val(totalCost.toFixed(2));
+        }
+
+        // إعادة الحساب عند تغيير أي حقل
+        $('#lens_purchase_price, #other_costs').on('input', calculateTotalPurchase);
+
+        $('#lens_selling_price, #frame_selling_price, #consultation_cost').on('input', calculateTotalCost);
+
+
+
         function togglePrescriptionFields() {
             let examType = document.getElementById('exam_type').value;
             let prescriptionFields = document.getElementById('glasses-prescription-fields');
@@ -163,13 +258,8 @@
                 prescriptionFields.style.display = 'none';
             }
         }
-        function calculateTotal() {
-            let lens = parseFloat(document.getElementById('lens_selling_price').value) || 0;
-            let frame = parseFloat(document.getElementById('frame_price').value) || 0;
-            let other = parseFloat(document.getElementById('other_costs').value) || 0;
-            let consult = parseFloat(document.getElementById('consultation_cost').value) || 0;
-            document.getElementById('total_cost').value = (lens + frame + other + consult).toFixed(2);
-        }
+
+
 
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -190,5 +280,34 @@
                 allowClear: true
             });
         });
+        $(document).ready(function () {
+            $('#inventory_id').select2({
+                placeholder: "Select Inventory",
+                allowClear: true,
+                ajax: {
+                    url: "{{ route('api.inventories.list') }}",
+                    dataType: 'json',
+                    delay: 250,
+                    data: function (params) {
+                        return {
+                            q: params.term // البحث
+                        };
+                    },
+                    processResults: function (data) {
+                        return {
+                            results: data
+                        };
+                    }
+                }
+            });
+
+
+            $('#inventory_id').on('select2:select', function (e) {
+                let purchasePrice = e.params.data.purchase_price || 0;
+                $('#frame_purchase_price').val(purchasePrice);
+                calculateTotalPurchase();
+            });
+        });
+
     </script>
 @endsection

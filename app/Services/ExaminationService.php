@@ -51,13 +51,20 @@ class ExaminationService
                 'frame_price'           => $data['frame_price'] ?? 0,
                 'other_costs'           => $data['other_costs'] ?? 0,
                 'consultation_cost'     => $data['consultation_cost'] ?? 0,
+                'frame_purchase_price'  => $data['frame_purchase_price'] ?? 0,
+
 
                 // Calculated
                 'total_cost'            => collect([
                         $data['lens_selling_price'] ?? 0,
                         $data['frame_price'] ?? 0,
-                        $data['other_costs'] ?? 0,
                         $data['consultation_cost'] ?? 0
+                ])->sum(),
+
+                'total_purchase_cost'   => collect([
+                        $data['lens_purchase_price'] ?? 0,
+                        $data['frame_purchase_price'] ?? 0,
+                        $data['other_costs'] ?? 0
                 ])->sum(),
             ]);
         }

@@ -46,6 +46,9 @@ class StoreExaminationRequest extends FormRequest
                 'other_costs' => ['nullable', 'numeric'],
                 'consultation_cost' => ['nullable', 'numeric'],
                 'total_cost' => ['nullable', 'numeric'],
+                'frame_purchase_price' => ['nullable', 'numeric'],
+                'total_purchase_cost' => ['nullable', 'numeric'],
+
             ]);
         }
 

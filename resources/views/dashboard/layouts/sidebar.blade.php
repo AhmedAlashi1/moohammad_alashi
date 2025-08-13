@@ -73,6 +73,13 @@
                     </a>
         </li>
 
+        <li class="menu-item {{ Route::is('admin.lens-types.*') ? 'active' : '' }}">
+            <a href="{{ route('admin.lens-types.index') }}" class="menu-link side-sclaex">
+                <i class="menu-icon tf-icons ti ti-eye"></i>
+                <div>{{__('Lens Types')}}</div>
+            </a>
+        </li>
+
 {{--        <li class="menu-item {{ Route::is('admin.backup.*') ? 'active' : '' }}">--}}
 {{--            <a href="{{ route('admin.backup.download') }}" class="menu-link"--}}
 {{--               download="backup-latest.zip"--}}

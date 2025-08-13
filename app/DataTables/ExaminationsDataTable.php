@@ -56,8 +56,9 @@ class ExaminationsDataTable extends DataTable
     {
         $query = $model->newQuery()->with('user');
 
-        if ($this->userId) {
-            $query->where('user_id', $this->userId);
+        $userId = $this->request()->route('user');
+        if ($userId) {
+            $query->where('user_id', $userId);
         }
 
         return $query;

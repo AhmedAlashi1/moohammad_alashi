@@ -41,7 +41,23 @@
                 <strong>Name:</strong> {{ $examination->user->name ?? '-' }}
             </div>
             <div class="col-md-6">
-                <strong>Age:</strong> {{ $examination->user->date_of_birth ? \Carbon\Carbon::parse($examination->user->date_of_birth)->age . ' yrs' : '-' }}
+                <strong>Age:</strong>
+                @php
+                    if ($examination->user->date_of_birth) {
+                        $dob = \Carbon\Carbon::parse($examination->user->date_of_birth);
+                        $years = $dob->age;
+
+                        if ($years < 1) {
+                            $months = $dob->diffInMonths();
+                            echo $months . ' months';
+                        } else {
+                            echo $years . ' yrs';
+                        }
+                    } else {
+                        echo '-';
+                    }
+                @endphp
+{{--                {{ $examination->user->date_of_birth ? \Carbon\Carbon::parse($examination->user->date_of_birth)->age . ' yrs' : '-' }}--}}
             </div>
         </div>
 
@@ -77,9 +93,9 @@
             </tbody>
         </table>
 
-        <div class="details-row mt-2"><strong>IPD:</strong> {{ $prescription->ipd }}</div>
+        <div class="details-row mt-2"><strong>IPD:</strong> {{ $prescription->ipd }} MM</div>
         <div class="details-row"><strong>Notes:</strong> {{ $prescription->notes }}</div>
-        <div class="details-row"><strong>Lens Type:</strong> {{ $examination->lens_type }}</div>
+        <div class="details-row"><strong>Lens Type:</strong> {{ $prescription->lens_type }}</div>
         <div class="details-row"><strong>Total Price:</strong> {{ $prescription->total_cost }} {{ $currency ?? 'شيكل' }}</div>
 {{--        <div class="details-row"><strong>Paid:</strong> {{ $prescription->frame_price }} {{ $currency ?? 'شيكل' }}</div>--}}
 {{--        <div class="details-row"><strong>Remaining:</strong> {{ $prescription->total_cost - $prescription->frame_price }} {{ $currency ?? 'شيكل' }}</div>--}}
